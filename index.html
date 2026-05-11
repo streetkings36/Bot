@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Streetkings360 | Official Website</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg:#0a0b0f;
+      --card:#12141b;
+      --text:#e6e9ef;
+      --primary:#00ffd5;
+      --accent:#ff3b77;
+      --border:rgba(255,255,255,0.08);
+    }
+    *{box-sizing:border-box;}
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Open Sans',sans-serif;
+      text-align:center;
+    }
+    header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:10px 20px;
+      background:var(--card);
+      border-bottom:1px solid var(--border);
+    }
+    .logo-small {
+      width:60px;
+      height:60px;
+      border-radius:10px;
+      box-shadow:0 0 15px var(--primary);
+      object-fit:cover;
+    }
+    .menu { font-size:18px; cursor:pointer; color:var(--text); }
+    .menu-options {
+      display:none; position:absolute; right:20px; top:60px;
+      background:var(--card); border-radius:8px;
+      box-shadow:0 0 10px var(--primary);
+    }
+    .menu-options a {
+      display:block; padding:10px 20px; color:var(--text);
+      text-decoration:none;
+    }
+    .menu-options a:hover { background:var(--accent); color:#fff; }
+    .profile-img {
+      width:180px; height:180px; border-radius:10px;
+      box-shadow:0 0 25px var(--primary);
+      margin:30px auto; object-fit:cover;
+    }
+    h1 { font-weight:700; font-size:28px; margin:10px 0; color:#fff; }
+    p.desc { font-size:16px; color:#ccc; margin-bottom:15px; }
+    .social-icons i {
+      font-size:24px; margin:0 8px; color:var(--text); transition:0.3s;
+    }
+    .social-icons i:hover { color:var(--primary); }
+    .btn-main {
+      display:block; width:80%; max-width:320px; margin:15px auto;
+      padding:12px; border-radius:30px; font-weight:600; font-size:16px;
+      color:#000; background:var(--primary); border:none; transition:0.3s;
+    }
+    .btn-main:hover { background:#00c9a9; color:#fff; }
+    .quote-box {
+      margin:25px auto; max-width:500px; background:var(--card);
+      border-radius:10px; padding:15px; font-style:italic;
+      color:#ccc; box-shadow:0 0 10px var(--primary);
+    }
+    footer { margin-top:40px; padding:20px; font-size:14px; color:#888; }
+    .modal {
+      display:none; position:fixed; z-index:999; left:0; top:0;
+      width:100%; height:100%; background:rgba(0,0,0,0.7);
+    }
+    .modal-content {
+      background:var(--card); color:var(--text);
+      margin:10% auto; padding:20px; border-radius:10px;
+      width:90%; max-width:400px; box-shadow:0 0 20px var(--primary);
+    }
+    .close { float:right; font-size:22px; cursor:pointer; color:var(--accent); }
+    input, select, textarea {
+      width:100%; padding:8px; margin:5px 0 10px;
+      border:1px solid var(--border); border-radius:6px;
+      background:#1a1d24; color:var(--text);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="https://i.postimg.cc/90BDRhB6/Be-The-Hero-Of-Your-Own-Story.jpg" alt="Be a hero of your own story" class="logo-small">
+    <div>
+      <select id="langSwitch" style="padding:6px 10px; border-radius:6px; background:#1a1d24; color:#fff;">
+        <option value="sw" selected>Kiswahili</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+    <div class="menu" onclick="toggleMenu()"><i class="fas fa-bars"></i> Menu</div>
+    <div id="menuOptions" class="menu-options">
+      <a href="#" onclick="openLogin()">Log In</a>
+      <a href="#" onclick="logoutUser()">Log Out</a>
+    </div>
+  </header>
+
+  <img src="https://i.postimg.cc/90BDRhB6/Be-The-Hero-Of-Your-Own-Story.jpg" alt="Streetkings360 Logo" class="profile-img">
+  <h1>Streetkings360</h1>
+  <p class="desc">High quality android games and eFootball PvP games!</p>
+
+  <div class="social-icons">
+    <a href="https://www.instagram.com/toxic_vinny360" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://youtube.com/@ongveeh360?si=VCsroJJdTw5_esqW" target="_blank"><i class="fab fa-youtube"></i></a>
+    <a href="https://www.tiktok.com/@toxic_vinny360?_r=1&_t=ZS-96ABe92bIhA" target="_blank"><i class="fab fa-tiktok"></i></a>
+    <a href="https://t.me/streetkings360" target="_blank"><i class="fab fa-telegram"></i></a>
+    <a href="https://streetking-eta.vercel.app/" target="_blank"><i class="fas fa-globe"></i></a>
+  </div>
+
+  <button id="payBtn" class="btn-main">Pay for PvP eFootball</button>
+  <a href="https://streetking-eta.vercel.app/" target="_blank" class="btn-main">ANDROID GAMES HD</a>
+
+  <div class="quote-box">
+    "Let's find best quality android games together and enjoy your mobile as part of your smiley faces 😅🔥"
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeLogin()">&times;</span>
+      <h3>Ingia kwenye akaunti yako</h3>
+      <input type="text" id="username" placeholder="Jina la mtumiaji">
+      <input type="password" id="password" placeholder="Nenosiri">
+      <button class="btn-main" onclick="loginUser()">Log In</button>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+<div id="paymentModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closePayment()">&times;</span>
+    <h3 style="color:#00ffd5;">Tuma Malipo ya PvP eFootball</h3>
+
+    <div style="display:flex;gap:10px;">
+      <select id="network" style="flex:1;">
+        <option value="vodacom">Vodacom</option>
+        <option value="halotel">Halotel</option>
+        <option value="airtel">Airtel</option>
+      </select>
+      <input type="number" id="amount" placeholder="Weka kiasi (TZS)" style="flex:1;">
+    </div>
+
+    <h3>Ujumbe wako</h3>
+    <textarea id="message" maxlength="250" placeholder="Andika ujumbe wako..."></textarea>
+
+    <h3>Jina lako</h3>
+    <input type="text" id="name" placeholder="Weka jina lako">
+    <label><input type="checkbox" id="anonymous"> Asiyejulikana</label>
+
+    <button class="btn-main" onclick="sendPayment()">Tuma Malipo</button>
+  </div>
+</div>
+
+<script>
+  const paymentModal = document.getElementById("paymentModal");
+  const payBtn = document.getElementById("payBtn");
+
+  payBtn.onclick = () => paymentModal.style.display = "block";
+  function closePayment() { paymentModal.style.display = "none"; }
+
+  function sendPayment() {
+    const network = document.getElementById("network").value;
+    const amount = document.getElementById("amount").value;
+    const name = document.getElementById("name").value || "Asiyejulikana";
+    const message = document.getElementById("message").value;
+
+    let phone;
+    if (network === "vodacom") phone = "0616412434";
+    if (network === "halotel") phone = "0757561479";
+    if (network === "airtel") phone = "+255663677436";
+
+    // Alert ya uthibitisho
+    alert(`Malipo ya TZS ${amount} yatatumwa kwa ${network.toUpperCase()} (${phone})\nJina: ${name}\nUjumbe: ${message}`);
+
+    // Fungua invoice ya Pesapal moja kwa moja
+    window.open("https://invoicing.pesapal.com/InvoicePay/Pay?id=f620ed7a-d9e7-465e-bc3c-599af27448b4", "_blank");
+
+    paymentModal.style.display = "none";
+  }
+</script>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById("menuOptions");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+  }
+
+  function openLogin() {
+    document.getElementById("loginModal").style.display = "block";
+    document.getElementById("menuOptions").style.display = "none"; // funga menu
+  }
+
+  function closeLogin() {
+    document.getElementById("loginModal").style.display = "none";
+  }
+
+  function loginUser() {
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (!username || !password) {
+      alert("Tafadhali jaza jina la mtumiaji na nenosiri.");
+      return;
+    }
+
+    localStorage.setItem("streetkingsUser", username);
+    alert(`Karibu ${username}! Umeingia kwenye akaunti yako.`);
+    document.getElementById("loginModal").style.display = "none";
+    document.querySelector("h1").innerText = `Streetkings360 — ${username}`;
+    updateMenuState();
+    document.getElementById("menuOptions").style.display = "none"; // funga menu
+  }
+
+  function logoutUser() {
+    const user = localStorage.getItem("streetkingsUser");
+    if (user) {
+      localStorage.removeItem("streetkingsUser");
+      alert(`${user}, umeondoka kwenye akaunti yako.`);
+      document.querySelector("h1").innerText = "Streetkings360";
+      updateMenuState();
+      document.getElementById("menuOptions").style.display = "none"; // funga menu
+    } else {
+      alert("Hakuna mtumiaji aliyeingia.");
+    }
+  }
+
+  function updateMenuState() {
+    const user = localStorage.getItem("streetkingsUser");
+    const menu = document.getElementById("menuOptions");
+    const loginBtn = menu.querySelector("a:nth-child(1)");
+    const logoutBtn = menu.querySelector("a:nth-child(2)");
+
+    if (user) {
+      loginBtn.style.display = "none";
+      logoutBtn.style.display = "block";
+    } else {
+      loginBtn.style.display = "block";
+      logoutBtn.style.display = "none";
+    }
+  }
+
+  window.onload = () => {
+    const user = localStorage.getItem("streetkingsUser");
+    if (user) {
+      document.querySelector("h1").innerText = `Streetkings360 — ${user}`;
+    }
+    updateMenuState();
+  };
+</script>
+
+<!-- Contact Form -->
+<div class="email-badge" style="background:#12141b; border:1px solid #00ffd5; border-radius:14px; padding:20px; max-width:500px; margin:30px auto; text-align:center; box-shadow:0 0 12px #00ffd5;">
+  <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:10px;">
+    <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email" style="width:22px; height:22px; filter:drop-shadow(0 0 4px #00ffd5);" />
+    <div style="font-size:15px; font-weight:700; color:#00ffd5;">Send us a Message</div>
+  </div>
+
+  <form id="contactForm" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+    <input type="text" name="name" placeholder="Your Name" required
+      style="padding:10px; border-radius:8px; border:none; background:#222; color:#fff;">
+    <input type="email" name="email" placeholder="Your Email" required
+      style="padding:10px; border-radius:8px; border:none; background:#222; color:#fff;">
+    <textarea name="message" placeholder="Your Message..." required
+      style="padding:10px; border-radius:8px; border:none; background:#222; color:#fff; min-height:80px;"></textarea>
+    <button id="sendBtn" type="submit" style="background:#00ffd5; color:#111; font-weight:bold; padding:10px; border:none; border-radius:8px; cursor:pointer;">
+      Send
+    </button>
+  </form>
+
+  <p style="margin-top:10px; font-size:13px; color:#cbd2db;">
+    We respond quickly and respectfully to all messages.
+  </p>
+</div>
+
+<!-- EmailJS Script -->
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init("7sy0yXq1PNuRxiORR"); // Public Key
+  })();
+
+  const form = document.getElementById("contactForm");
+  const sendBtn = document.getElementById("sendBtn");
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    sendBtn.innerText = "Sending...";
+    sendBtn.disabled = true;
+
+    emailjs.sendForm("service_2if9nfi", "template_bu8b21e", this)
+      .then(() => {
+        alert("✅ Message sent successfully!");
+        form.reset();
+        sendBtn.innerText = "Send";
+        sendBtn.disabled = false;
+      }, (err) => {
+        alert("❌ Failed to send: " + JSON.stringify(err));
+        sendBtn.innerText = "Send";
+        sendBtn.disabled = false;
+      });
+  });
+</script>
+<!-- Floating WhatsApp Button (Left Top + Neon Glow, No Tooltip) -->
+<div class="whatsapp-wrapper">
+  <a href="https://wa.me/255628049786?text=Hello%20StreetKings%20Team!" target="_blank" class="whatsapp-btn">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+  </a>
+</div>
+
+<style>
+.whatsapp-btn {
+  position:fixed;
+  top:20px;
+  left:20px;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:60px;
+  height:60px;
+  background:#25D366;
+  border-radius:50%;
+  box-shadow:0 0 25px #00fff2, 0 0 45px #00fff2 inset;
+  cursor:pointer;
+  animation:pulse 2s infinite;
+  text-decoration:none;
+}
+
+.whatsapp-btn img {
+  width:30px;
+  height:30px;
+  filter:drop-shadow(0 0 6px #00fff2);
+}
+
+@keyframes pulse {
+  0% { box-shadow:0 0 15px #00fff2, 0 0 30px #00fff2 inset; transform:scale(1); }
+  50% { box-shadow:0 0 30px #00fff2, 0 0 60px #00fff2 inset; transform:scale(1.1); }
+  100% { box-shadow:0 0 15px #00fff2, 0 0 30px #00fff2 inset; transform:scale(1); }
+}
+</style>
+    
